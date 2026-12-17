@@ -51,7 +51,7 @@
         '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4z" fill="currentColor"/></svg></button>' +
     '</div>' +
     '<a class="reel-bbs js-bbs" target="_blank" rel="noopener" href="#">' +
-      'View this cart on the PICO-8 BBS ' +
+      '<span class="js-bbs-label">View this cart on the PICO-8 BBS</span> ' +
       '<span aria-hidden="true">↗</span></a>';
 
   var screen = mount.querySelector(".reel-screen");
@@ -67,6 +67,7 @@
   var muteLabel = mount.querySelector(".js-mute-label");
   var muteIcon = mount.querySelector(".js-mute-icon");
   var bbsLink = mount.querySelector(".js-bbs");
+  var bbsLabel = mount.querySelector(".js-bbs-label");
   var idx = Math.floor(Math.random() * games.length);
   var timer = null;
   var userMuted = true;
@@ -80,8 +81,13 @@
     elAuthor.innerHTML = g.author ? "by <b>" + esc(g.author) + "</b>" : "";
     elCount.textContent = (idx + 1) + " / " + games.length;
     if (bbsLink) {
-      if (g.bbs) {
+      if (g.url) {                       // a game published outside the BBS
+        bbsLink.href = g.url;
+        bbsLabel.textContent = "View this game's page";
+        bbsLink.style.display = "";
+      } else if (g.bbs) {
         bbsLink.href = "https://www.lexaloffle.com/bbs/?pid=" + encodeURIComponent(g.bbs);
+        bbsLabel.textContent = "View this cart on the PICO-8 BBS";
         bbsLink.style.display = "";
       } else {
         bbsLink.style.display = "none";   // no BBS id known for this cart
