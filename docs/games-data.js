@@ -178,6 +178,12 @@ window.PIXL8_GAMES = [
     "bbs": "9983"
   },
   {
+    "file": "humbox.mp4",
+    "title": "Humbox",
+    "author": "Again_August",
+    "bbs": "humbox"
+  },
+  {
     "file": "justoneboss.mp4",
     "title": "Just One Boss",
     "author": "bridgs",
